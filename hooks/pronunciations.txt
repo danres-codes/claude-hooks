@@ -1,0 +1,171 @@
+# Pronunciation fixes for spoken summaries (speak_summary.ps1, Piper voice).
+# Applied top to bottom to the text before it is spoken. Edit freely; takes effect on the next summary.
+#
+# Format, one rule per line:   pattern => replacement
+#   AWS => Eh W S          whole word, case-sensitive
+#   i:readme => read me    whole word, case-insensitive
+#   re:(\d)\s?ms\b                                         => $1 milliseconds
+#   GUI => [[ ˈɡuːi ]]     raw Piper phonemes (IPA, espeak style); these rules are skipped
+#                          when the Windows SAPI fallback voice speaks
+# Lines starting with # are comments.
+#
+# Respelling tips (checked against Piper's phonemizer):
+#   - Spell letters with spaces: "C L I". A bare letter A is read as the word "a", so write "Eh";
+#     write I as "Eye" when it must be stressed.
+#   - Acronym plurals: "L L M's" (letters + 's).
+# Test a phrase:  SPEAK_TEXT="Deploy to AWS at 3 PM" bash ~/.claude/hooks/speak_summary.sh
+
+# ---- Times and units --------------------------------------------------------
+re:\b(\d{1,2}):00(?=\s?(?:[AaPp]\.?[Mm]\b))           => $1
+re:\b(\d{1,2}):0([1-9])(?!\d)                         => $1 oh $2
+re:\b(\d{1,2}):00\b                                    => $1 o'clock
+re:(?i)(\d)\s?(?:a\.m\.|am)(?!\w)                        => $1 Eh M
+re:(?i)(\d)\s?(?:p\.m\.|pm)(?!\w)                        => $1 P M
+AM => Eh M
+PM => P M
+re:(?<![\d.])1\s?ms\b                                    => 1 millisecond
+re:(?<![\d.])1\s?KB\b                                    => 1 kilobyte
+re:(?<![\d.])1\s?MB\b                                    => 1 megabyte
+re:(?<![\d.])1\s?GB\b                                    => 1 gigabyte
+re:(?<![\d.])1\s?TB\b                                    => 1 terabyte
+re:(\d)\s?ms\b                                         => $1 milliseconds
+re:(\d)\s?KB\b                                         => $1 kilobytes
+re:(\d)\s?MB\b                                         => $1 megabytes
+re:(\d)\s?GB\b                                         => $1 gigabytes
+re:(\d)\s?TB\b                                         => $1 terabytes
+re:(\d)x\b                                               => $1 times
+re:\bv(\d+(?:\.\d+)+)\b                                => version $1
+
+# ---- Symbols and shorthand --------------------------------------------------
+re:(?<!\w)[Aa](\s*(?:->|=>|→))                           => Eh$1
+re:((?:->|=>|→)\s*)[Aa](?!\w)                           => $1Eh
+re:(?:->|=>|→)                                         => to
+re:~(\d)                                                  => about $1
+re:#(\d)                                                  => number $1
+w/o => without
+w/ => with
+N/A => not applicable
+and/or => and or
+24/7 => twenty four seven
+i:e.g. => for example
+i:i.e. => that is
+vs. => versus
+vs => versus
+TL;DR => T L D R
+AFAIK => as far as I know
+EOD => end of day
+EOW => end of week
+WIP => work in progress
+ETA => E T Eh
+FAQ => F Eh Q
+re:\bFY\s?(\d{4})\b                                     => fiscal year $1
+re:\bFY\s?(\d\d)\b                                      => fiscal year 20$1
+
+# ---- Common English trouble words ---------------------------------------------
+TODO => to do
+TODOs => to do's
+README => read me
+i:readme => read me
+
+# ---- Plurals of acronyms (Piper drops the s) -----------------------------------
+LLMs => L L M's
+PRs => P R's
+MRs => M R's
+IDs => Eye D's
+DBs => D B's
+CPUs => C P U's
+GPUs => G P U's
+VMs => V M's
+SDKs => S D K's
+PDFs => P D F's
+SSDs => S S D's
+ADRs => Eh D R's
+IDEs => Eye D E's
+CLIs => C L Eye's
+
+# ---- IT and dev terms ---------------------------------------------------------
+CI/CD => C Eye C D
+CI => C Eye
+CLI => C L Eye
+IDE => Eye D E
+ID => Eye D
+UX => U X
+UI => U Eye
+URI => U R Eye
+IPv4 => Eye P v4
+IPv6 => Eye P v6
+IAM => Eye Eh M
+ORM => O R M
+2FA => two F Eh
+YML => yammel
+yml => yammel
+ONNX => onyx
+enum => ee num
+enums => ee nums
+uvx => U V X
+venv => V env
+.venv => dot V env
+k8s => Kubernetes
+kubectl => cube control
+stdin => standard in
+stdout => standard out
+stderr => standard error
+str => string
+kwargs => keyword args
+tmp => temp
+pkg => package
+msg => message
+src => source
+btn => button
+impl => implementation
+pytest => pie test
+vitest => vee test
+Zsh => Z shell
+zsh => Z shell
+PyPI => Pie Pie
+Nodejs => Node J S
+Node.js => Node J S
+Next.js => Next J S
+SaaS => sass
+PaaS => pass
+IaaS => Eye as
+Redis => red iss
+
+# ---- AWS and cloud ------------------------------------------------------------
+AWS => Eh W S
+EC2 => E C 2
+ECS => E C S
+EKS => E K S
+ECR => E C R
+SQS => S Q S
+SNS => S N S
+SES => S E S
+EBS => E B S
+EFS => E F S
+ALB => Eh L B
+ELB => E L B
+ARN => Eh R N
+ARNs => Eh R N's
+KMS => K M S
+CDK => C D K
+SAM => S Eh M
+IaC => Eye Eh C
+GCP => G C P
+
+# ---- SQL family (SQL is "sequel") -----------------------------------------------
+MySQL => my sequel
+PostgreSQL => postgres sequel
+SQLite => sequel light
+NoSQL => no sequel
+T-SQL => T sequel
+PL/SQL => P L sequel
+SQL => sequel
+
+# ---- Brands -------------------------------------------------------------------
+Nike => Nikey
+Xiaomi => show me
+Huawei => wah way
+Porsche => Porsha
+Hyundai => hun day
+Nvidia => N vidia
+NVIDIA => N vidia

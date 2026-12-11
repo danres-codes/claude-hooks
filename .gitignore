@@ -1,0 +1,11 @@
+# Local state and personal data
+*.log
+tools/results.txt
+hooks/.summaries_off
+hooks/.last_subagent_complete
+*.bak*
+
+# Piper environment and voice model (downloaded by install.ps1)
+.venv/
+*.onnx
+__pycache__/
